@@ -1,0 +1,69 @@
+{
+  "components": [
+    {
+      "id": "chat_1",
+      "provider": "chat",
+      "name": "Ticket In",
+      "config": {
+        "hideForm": true,
+        "mode": "Source",
+        "parameters": {},
+        "type": "chat",
+        "name": "Ticket In"
+      },
+      "ui": {
+        "position": { "x": 40, "y": 200 },
+        "nodeType": "default",
+        "formDataValid": true
+      }
+    },
+    {
+      "id": "llm_openai_api_1",
+      "provider": "llm_openai_api",
+      "name": "Squilly Model (via Butterbase gateway)",
+      "config": {
+        "profile": "custom",
+        "custom": {
+          "model": "anthropic/claude-sonnet-4.6",
+          "base_url": "https://api.butterbase.ai/v1",
+          "apikey": "${ROCKETRIDE_BB_KEY}",
+          "modelTotalTokens": 200000,
+          "modelSource": "manual"
+        },
+        "name": "Squilly Model (via Butterbase gateway)"
+      },
+      "ui": {
+        "position": { "x": 300, "y": 200 },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "input": [
+        { "lane": "questions", "from": "chat_1" }
+      ]
+    },
+    {
+      "id": "response_answers_1",
+      "provider": "response_answers",
+      "name": "Return Draft",
+      "config": {
+        "laneName": "answers",
+        "name": "Return Draft"
+      },
+      "ui": {
+        "position": { "x": 620, "y": 200 },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "input": [
+        { "lane": "answers", "from": "llm_openai_api_1" }
+      ]
+    }
+  ],
+  "source": "chat_1",
+  "project_id": "5e9c1d2a-3b4c-4d5e-8f90-a1b2c3d4e5f6",
+  "version": 1,
+  "isLocked": false,
+  "snapToGrid": true,
+  "snapGridSize": [10, 10],
+  "docRevision": 2
+}
